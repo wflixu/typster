@@ -1,27 +1,51 @@
-/* GitHub Dark Theme */
+/* Dark Theme */
 :root {
   --color-bg-primary: #0d1117;
   --color-bg-secondary: #161b22;
   --color-bg-tertiary: #21262d;
+  --color-bg-elevated: #1c2128;
+  --color-bg-hover: rgba(255, 255, 255, 0.05);
 
-  --color-fg-primary: #c9d1d9;
+  --color-fg-primary: #e6edf3;
   --color-fg-secondary: #8b949e;
   --color-fg-tertiary: #6e7681;
+  --color-fg-muted: #484f58;
 
   --color-accent-primary: #58a6ff;
   --color-accent-secondary: #79c0ff;
-  --color-accent-hover: #1f6feb;
+  --color-accent-hover: #388bfd;
+  --color-accent-light: rgba(88, 166, 255, 0.15);
 
   --color-border: #30363d;
-  --color-border-light: #3a444d;
+  --color-border-light: #21262d;
+  --color-border-subtle: rgba(255, 255, 255, 0.1);
+
+  --color-success: #3fb950;
+  --color-warning: #d29922;
+  --color-error: #f85149;
+  --color-info: #58a6ff;
 
   --code-bg: #161b22;
   --code-border: #30363d;
+  --code-fg: #e6edf3;
 
-  --table-border: #30363d;
   --table-header-bg: #161b22;
-  --table-hover-bg: #21262d;
+  --table-border: #30363d;
+  --table-row-hover: rgba(255, 255, 255, 0.03);
 
-  --mermaid-bg: #161b22;
-  --mermaid-border: #30363d;
+  --chrome-bg: #0d1117;
+  --chrome-border: rgba(255, 255, 255, 0.1);
+}
+
+::selection {
+  background: var(--color-accent-light);
+  color: var(--color-fg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-fg-tertiary);
 }

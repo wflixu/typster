@@ -1,27 +1,48 @@
-/* GitHub Light Theme */
+/* Light Theme - Refined Desktop Client */
+/* Warm, paper-inspired light theme */
+
 :root {
-  --color-bg-primary: #ffffff;
-  --color-bg-secondary: #f6f8fa;
-  --color-bg-tertiary: #f0f2f5;
+  /* === Refined Light Palette === */
+  --color-bg-primary: #fdfcfa;
+  --color-bg-secondary: #f7f6f3;
+  --color-bg-tertiary: #efeee9;
+  --color-bg-elevated: #ffffff;
+  --color-bg-hover: rgba(0, 0, 0, 0.04);
 
-  --color-fg-primary: #24292f;
-  --color-fg-secondary: #57606a;
-  --color-fg-tertiary: #8b949e;
+  --color-fg-primary: #2d3142;
+  --color-fg-secondary: #5c6370;
+  --color-fg-tertiary: #9da1ab;
+  --color-fg-muted: #b8bcc5;
 
-  --color-accent-primary: #0969da;
-  --color-accent-secondary: #1f6feb;
-  --color-accent-hover: #0756b3;
+  /* Accent: Sophisticated teal-blue */
+  --color-accent-primary: #3d8b8b;
+  --color-accent-secondary: #5ca0a0;
+  --color-accent-hover: #2d7070;
+  --color-accent-light: rgba(61, 139, 139, 0.08);
+  --color-accent-glow: rgba(61, 139, 139, 0.15);
 
-  --color-border: #d0d7de;
-  --color-border-light: #e1e4e8;
+  /* Borders with subtle warmth */
+  --color-border: #e8e6e1;
+  --color-border-light: #f0ede8;
+  --color-border-subtle: rgba(0, 0, 0, 0.06);
 
-  --code-bg: #f6f8fa;
-  --code-border: #d0d7de;
+  /* Semantic Colors */
+  --color-success: #4a9d6e;
+  --color-warning: #c4893b;
+  --color-error: #c75c5c;
+  --color-info: #5a8dc7;
 
-  --table-border: #d0d7de;
-  --table-header-bg: #f6f8fa;
-  --table-hover-bg: #f9f9f9;
+  /* === Code Blocks === */
+  --code-bg: #f5f4f0;
+  --code-border: #e8e6e1;
+  --code-fg: #4a5568;
 
-  --mermaid-bg: #f8f8f8;
-  --mermaid-border: #e0e0e0;
+  /* === Tables === */
+  --table-header-bg: #f7f6f3;
+  --table-border: #e8e6e1;
+  --table-row-hover: rgba(0, 0, 0, 0.02);
+
+  /* === Window Chrome === */
+  --chrome-bg: rgba(253, 252, 250, 0.85);
+  --chrome-border: rgba(0, 0, 0, 0.08);
 }

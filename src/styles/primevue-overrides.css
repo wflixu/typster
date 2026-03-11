@@ -1,148 +1,229 @@
-/* PrimeVue 样式覆盖 - Typora 极简风格 */
+/* PrimeVue Overrides - Refined Desktop Client */
+/* Sophisticated, native-feeling component styles */
 
-/* === PrimeVue 全局样式覆盖 === */
+/* === Global Component Base === */
 .p-component {
   font-family: var(--font-family-base);
   font-size: var(--font-size-base);
   color: var(--color-fg-primary);
 }
 
-/* === Button 覆盖：Typora 极简风格 === */
+/* === Button - Refined Minimal Style === */
 .p-button {
   background: transparent;
-  border: none;
+  border: 1px solid var(--color-border);
   color: var(--color-fg-secondary);
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: var(--radius-sm);
-  transition: all 0.15s ease;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+  transition: all var(--transition-base);
+  gap: var(--space-2);
 }
 
 .p-button:hover {
-  background: var(--color-bg-secondary);
-  color: var(--color-fg-primary);
+  background: var(--color-bg-hover);
+  border-color: var(--color-accent-primary);
+  color: var(--color-accent-primary);
 }
 
 .p-button:focus {
-  box-shadow: none;
-  outline: 1px solid var(--color-accent-primary);
-  outline-offset: 2px;
+  outline: none;
+  box-shadow: var(--shadow-focus);
 }
 
-/* 图标按钮（Typora 风格） */
+.p-button:active {
+  transform: scale(0.98);
+}
+
+/* Primary Button */
+.p-button.p-button-primary {
+  background: var(--color-accent-primary);
+  border-color: var(--color-accent-primary);
+  color: white;
+}
+
+.p-button.p-button-primary:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: white;
+}
+
+/* Icon Button */
 .icon-button {
   width: 32px;
   height: 32px;
+  padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   cursor: pointer;
-  transition: background 0.15s ease;
+  transition: all var(--transition-fast);
   background: transparent;
   border: none;
-  color: var(--color-fg-secondary);
+  color: var(--color-fg-tertiary);
 }
 
 .icon-button:hover {
-  background: var(--color-bg-tertiary);
-}
-
-/* === Dialog 覆盖：轻量模态框 === */
-.p-dialog {
-  background: var(--color-bg-primary);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
-}
-
-.p-dialog-header {
-  border-bottom: 1px solid var(--color-border-light);
-  padding: var(--spacing-md) var(--spacing-lg);
-}
-
-.p-dialog-title {
-  font-size: var(--font-size-base);
-  font-weight: 500;
+  background: var(--color-bg-hover);
   color: var(--color-fg-primary);
 }
 
+.icon-button:active {
+  background: var(--color-bg-tertiary);
+}
+
+/* === Dialog - Elevated Modal === */
+.p-dialog {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+}
+
+.p-dialog-header {
+  background: var(--color-bg-secondary);
+  border-bottom: 1px solid var(--color-border-light);
+  padding: var(--space-4) var(--space-6);
+}
+
+.p-dialog-title {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-fg-primary);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
 .p-dialog-content {
-  padding: var(--spacing-lg);
+  padding: var(--space-6);
 }
 
 .p-dialog-footer {
+  background: var(--color-bg-secondary);
   border-top: 1px solid var(--color-border-light);
-  padding: var(--spacing-md) var(--spacing-lg);
+  padding: var(--space-4) var(--space-6);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
 }
 
-/* === Select 覆盖 === */
+/* === Select - Refined Dropdown === */
 .p-select {
-  background: var(--color-bg-primary);
+  background: var(--color-bg-elevated);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
 }
 
 .p-select:hover {
   border-color: var(--color-accent-primary);
 }
 
+.p-select:focus,
+.p-select.p-focus {
+  outline: none;
+  border-color: var(--color-accent-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.p-select-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-fg-primary);
+}
+
+.p-select-dropdown {
+  color: var(--color-fg-tertiary);
+}
+
+/* Select Panel */
+.p-select-panel {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-1);
+  margin-top: var(--space-1);
+}
+
 .p-select-option {
-  padding: var(--spacing-sm) var(--spacing-md);
-  font-size: var(--font-size-small);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-sm);
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast);
+  cursor: pointer;
 }
 
 .p-select-option:hover {
-  background: var(--color-bg-secondary);
+  background: var(--color-bg-hover);
 }
 
-/* === Tree 覆盖：文件浏览器 === */
+.p-select-option.p-select-option-selected {
+  background: var(--color-accent-light);
+  color: var(--color-accent-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+/* === Tree - File Browser === */
 .p-tree {
   background: transparent;
   border: none;
+  font-size: var(--font-size-sm);
 }
 
 .p-tree-node-content {
-  padding: var(--spacing-xs) var(--spacing-sm);
+  padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: background 0.1s ease;
+  transition: all var(--transition-fast);
+  margin: 1px 0;
 }
 
 .p-tree-node-content:hover {
-  background: var(--color-bg-secondary);
+  background: var(--color-bg-hover);
 }
 
-.p-tree-node-content.selected {
-  background: var(--color-accent-primary);
-  color: white;
+.p-tree-node-content.p-tree-node-selected {
+  background: var(--color-accent-light);
+  color: var(--color-accent-primary);
+}
+
+.p-tree-node-content.p-tree-node-selected .p-tree-node-icon {
+  color: var(--color-accent-primary);
 }
 
 .p-tree-node-icon {
   color: var(--color-fg-tertiary);
+  font-size: 14px;
+  margin-right: var(--space-2);
 }
 
-/* === ContextMenu 覆盖：Typora 极简风格 === */
+.p-tree-node-label {
+  font-weight: var(--font-weight-regular);
+}
+
+/* === ContextMenu - Native Menu Feel === */
 .p-contextmenu {
-  background: var(--color-bg-primary);
+  background: var(--color-bg-elevated);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-md);
-  padding: 2px 0;
-  min-width: 160px;
-  max-width: 220px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-1);
+  min-width: 180px;
 }
 
 .p-contextmenu-item {
-  padding: 6px 12px;
-  border-radius: 0;
-  font-size: var(--font-size-small);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin: 0;
+  gap: var(--space-3);
   color: var(--color-fg-primary);
-  transition: background 0.1s ease;
+  transition: all var(--transition-fast);
 }
 
 .p-contextmenu-item:hover {
@@ -150,104 +231,106 @@
   color: white;
 }
 
-.p-contextmenu-item-link {
-  color: inherit;
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
+.p-contextmenu-item:hover .p-contextmenu-item-icon {
+  color: white;
 }
 
 .p-contextmenu-item-icon {
-  color: inherit;
+  color: var(--color-fg-tertiary);
   font-size: 14px;
-  width: 14px;
-  height: 14px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  width: 16px;
+  text-align: center;
 }
 
 .p-contextmenu-item-label {
   flex: 1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-/* 移除默认的 focus 样式 */
-.p-contextmenu-item:focus {
-  outline: none;
-  box-shadow: none;
-}
-
-/* 确保第一个和最后一个菜单项的圆角正确 */
-.p-contextmenu-item:first-child {
-  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-}
-
-.p-contextmenu-item:last-child {
-  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
-}
-
-.p-contextmenu-item:first-child:last-child {
-  border-radius: var(--radius-sm);
-}
-
-/* 优化图标样式 */
-.p-contextmenu .p-icon {
-  width: 14px;
-  height: 14px;
-}
-
-/* === ProgressSpinner 覆盖 === */
-.p-progress-spinner {
-  width: 24px;
-  height: 24px;
-}
-
-.p-progress-spinner-circle {
-  stroke: var(--color-accent-primary);
-  stroke-width: 2;
-}
-
-/* === InputNumber 覆盖 === */
+/* === InputNumber - Refined === */
 .p-inputnumber {
   width: 100%;
 }
 
 .p-inputnumber-input {
   width: 100%;
-  background: var(--color-bg-primary);
+  background: var(--color-bg-elevated);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  padding: var(--spacing-sm);
-  font-size: var(--font-size-small);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-sm);
+  font-family: var(--font-family-base);
+  transition: all var(--transition-fast);
+}
+
+.p-inputnumber-input:hover {
+  border-color: var(--color-accent-secondary);
 }
 
 .p-inputnumber-input:focus {
-  outline: 1px solid var(--color-accent-primary);
-  outline-offset: -1px;
+  outline: none;
+  border-color: var(--color-accent-primary);
+  box-shadow: var(--shadow-glow);
 }
 
-/* === InputSwitch 覆盖 === */
+/* === InputText - Refined === */
+.p-inputtext {
+  width: 100%;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-sm);
+  font-family: var(--font-family-base);
+  color: var(--color-fg-primary);
+  transition: all var(--transition-fast);
+}
+
+.p-inputtext:hover {
+  border-color: var(--color-accent-secondary);
+}
+
+.p-inputtext:focus {
+  outline: none;
+  border-color: var(--color-accent-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.p-inputtext::placeholder {
+  color: var(--color-fg-muted);
+}
+
+/* === InputSwitch - Toggle === */
 .p-inputswitch {
-  width: 2.5rem;
-  height: 1.5rem;
+  width: 44px;
+  height: 24px;
 }
 
 .p-inputswitch-slider {
   background: var(--color-bg-tertiary);
   border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-base);
+}
+
+.p-inputswitch-slider::before {
+  background: var(--color-bg-elevated);
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base);
 }
 
 .p-inputswitch-checked .p-inputswitch-slider {
   background: var(--color-accent-primary);
+  border-color: var(--color-accent-primary);
 }
 
-/* === TabMenu 覆盖 === */
+.p-inputswitch-checked .p-inputswitch-slider::before {
+  transform: translateX(20px);
+}
+
+/* === TabMenu - Navigation === */
 .p-tabmenu {
   background: transparent;
   border-bottom: 1px solid var(--color-border-light);
@@ -256,19 +339,165 @@
 .p-tabmenu-nav {
   background: transparent;
   border: none;
+  gap: var(--space-1);
 }
 
 .p-tabmenu-item {
-  padding: var(--spacing-sm) var(--spacing-md);
+  background: transparent;
+  border: none;
+  padding: var(--space-3) var(--space-4);
   color: var(--color-fg-secondary);
-  border-bottom: 2px solid transparent;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.p-tabmenu-item::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: transparent;
+  transition: background var(--transition-fast);
 }
 
 .p-tabmenu-item:hover {
-  background: var(--color-bg-secondary);
+  background: var(--color-bg-hover);
+  color: var(--color-fg-primary);
 }
 
 .p-tabmenu-item.p-tabmenu-item-active {
   color: var(--color-accent-primary);
-  border-bottom-color: var(--color-accent-primary);
+}
+
+.p-tabmenu-item.p-tabmenu-item-active::after {
+  background: var(--color-accent-primary);
+}
+
+.p-tabmenu-item .p-menuitem-icon {
+  margin-right: var(--space-2);
+  font-size: 14px;
+}
+
+/* === ProgressSpinner - Loading === */
+.p-progress-spinner {
+  width: 32px;
+  height: 32px;
+}
+
+.p-progress-spinner-circle {
+  stroke: var(--color-accent-primary);
+  stroke-width: 3;
+}
+
+/* === Card - Elevated Container === */
+.p-card {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.p-card-header {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.p-card-title {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-fg-primary);
+}
+
+.p-card-body {
+  padding: var(--space-5);
+}
+
+.p-card-footer {
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-border-light);
+}
+
+/* === Menu - Dropdown Menu === */
+.p-menu {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-1);
+}
+
+.p-menu-item {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-fg-primary);
+  transition: all var(--transition-fast);
+}
+
+.p-menu-item:hover {
+  background: var(--color-bg-hover);
+}
+
+.p-menu-item-icon {
+  color: var(--color-fg-tertiary);
+  font-size: 14px;
+  width: 16px;
+  text-align: center;
+}
+
+/* === Button (Small Size) === */
+.p-button-sm {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--font-size-xs);
+}
+
+/* === Animations === */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Apply animations to components */
+.p-dialog-enter-active {
+  animation: scaleIn var(--transition-slower);
+}
+
+.p-select-panel-enter-active {
+  animation: slideUp var(--transition-base);
+}
+
+.p-contextmenu-enter-active {
+  animation: slideUp var(--transition-base);
 }
