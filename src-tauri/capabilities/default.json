@@ -77,6 +77,7 @@
     "core:window:allow-set-position",
     "core:window:allow-set-size",
     "core:window:allow-set-maximizable",
-    "core:window:allow-set-minimizable"
+    "core:window:allow-set-minimizable",
+    "updater:default"
   ]
 }

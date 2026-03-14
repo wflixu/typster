@@ -27,6 +27,7 @@
         <EditorSettings v-if="activeTab === 0" />
         <AppearanceSettings v-if="activeTab === 1" />
         <AutosaveSettings v-if="activeTab === 2" />
+        <AboutSettings v-if="activeTab === 3" />
       </div>
     </div>
   </div>
@@ -38,6 +39,7 @@ import { useRouter } from 'vue-router'
 import EditorSettings from './EditorSettings.vue'
 import AppearanceSettings from './AppearanceSettings.vue'
 import AutosaveSettings from './AutosaveSettings.vue'
+import AboutSettings from './AboutSettings.vue'
 
 const router = useRouter()
 const activeTab = ref(0)
@@ -57,6 +59,11 @@ const tabs = [
     id: 'autosave',
     label: '自动保存',
     icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>'
+  },
+  {
+    id: 'about',
+    label: '关于',
+    icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>'
   },
 ]
 

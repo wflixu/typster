@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        platform: [ windows-latest ]
+        platform: [macos-latest]
     runs-on: ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v3
@@ -28,7 +28,6 @@ jobs:
           npm install -g pnpm
           pnpm install --frozen-lockfile
       - name: configure macOS build
-        if: matrix.platform == 'macos-latest'
         run: |
           # Ensure that we have the aarch64 toolchain available for cross-compilation
           rustup target add aarch64-apple-darwin
@@ -36,7 +35,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          args: ${{ matrix.platform == 'macos-latest' && '--target universal-apple-darwin' || '' }}
+          args: --target universal-apple-darwin
           tagName: v__VERSION__.${{ github.run_number }} # the action automatically replaces \_\_VERSION\_\_ with the app version
           releaseName: "Development Build v__VERSION__.${{ github.run_number }}"
           releaseBody: "This is a development release from the master branch (Commit ${{ github.sha }})."

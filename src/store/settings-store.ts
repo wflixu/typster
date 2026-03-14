@@ -21,10 +21,15 @@ export interface AutosaveSettings {
   interval: number
 }
 
+export interface AboutSettings {
+  autoUpdateEnabled: boolean
+}
+
 export interface Settings {
   editor: EditorSettings
   appearance: AppearanceSettings
   autosave: AutosaveSettings
+  about: AboutSettings
 }
 
 const defaultEditorSettings: EditorSettings = {
@@ -43,6 +48,10 @@ const defaultAppearanceSettings: AppearanceSettings = {
 const defaultAutosaveSettings: AutosaveSettings = {
   enabled: true,
   interval: 60,
+}
+
+const defaultAboutSettings: AboutSettings = {
+  autoUpdateEnabled: true,
 }
 
 const loadSettings = (): Partial<Settings> => {
@@ -75,12 +84,18 @@ export const useSettingsStore = defineStore('settings', () => {
     ...loaded.autosave,
   })
 
+  const about = ref<AboutSettings>({
+    ...defaultAboutSettings,
+    ...loaded.about,
+  })
+
   // 持久化设置
-  watch([editor, appearance, autosave], () => {
+  watch([editor, appearance, autosave, about], () => {
     localStorage.setItem(SETTINGS_KEY, JSON.stringify({
       editor: editor.value,
       appearance: appearance.value,
       autosave: autosave.value,
+      about: about.value,
     }))
   }, { deep: true })
 
@@ -99,20 +114,28 @@ export const useSettingsStore = defineStore('settings', () => {
     autosave.value = { ...autosave.value, ...newSettings }
   }
 
+  // 更新关于设置
+  const updateAboutSettings = (newSettings: Partial<AboutSettings>) => {
+    about.value = { ...about.value, ...newSettings }
+  }
+
   // 重置所有设置
   const resetAllSettings = () => {
     editor.value = { ...defaultEditorSettings }
     appearance.value = { ...defaultAppearanceSettings }
     autosave.value = { ...defaultAutosaveSettings }
+    about.value = { ...defaultAboutSettings }
   }
 
   return {
     editor,
     appearance,
     autosave,
+    about,
     updateEditorSettings,
     updateAppearanceSettings,
     updateAutosaveSettings,
+    updateAboutSettings,
     resetAllSettings,
   }
 })

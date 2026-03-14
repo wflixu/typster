@@ -25,5 +25,6 @@ dist-ssr
 */**/gen/
 temp
 
-# Tauri generated files
+# Tauri - generated files
+src-tauri/target/
 src-tauri/gen/

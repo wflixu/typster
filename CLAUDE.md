@@ -33,6 +33,7 @@ Typster is a modern cross-platform Typst editor built with Tauri 2.0 (Rust backe
 ### 2. **Technology Stack**
 
 **Frontend (Vue 3 + TypeScript)**
+
 - Vue 3 with Composition API
 - TypeScript for type safety
 - PrimeVue UI library
@@ -43,6 +44,7 @@ Typster is a modern cross-platform Typst editor built with Tauri 2.0 (Rust backe
 - Vue Router for navigation
 
 **Backend (Rust + Tauri 2.0)**
+
 - Rust 2021 edition
 - Tauri 2.0 for cross-platform native apps
 - Complete Typst 0.14.0 ecosystem
@@ -51,6 +53,7 @@ Typster is a modern cross-platform Typst editor built with Tauri 2.0 (Rust backe
 - Serde for serialization
 
 **Key Dependencies**
+
 - **Frontend**: `@tiptap/vue-3`, `@tiptap/pm`, `katex`, `primevue`, `pinia`
 - **Backend**: `typst = "0.14.0"` (complete ecosystem), `tauri = "2.9.3"`, `tokio`, `serde`, `toml`
 
@@ -112,6 +115,7 @@ The application uses Tauri's command system for frontend-backend communication:
 ```
 
 **Key Commands:**
+
 - `typst_compile_doc` - Compile Typst documents
 - `fs_read_file_text` - File system operations
 - `export_pdf` - PDF export functionality
@@ -141,21 +145,22 @@ TypstEditor.vue (Main Editor)
 ```
 
 **Math Formula Editing Flow:**
+
 ```typescript
 // Click-to-edit, blur-to-render pattern
 const handleMathNodeClick = (mathNode: MathNode) => {
   // Switch to edit mode
-  mathNode.setEditable(true)
+  mathNode.setEditable(true);
   // Focus the math input
-  mathNode.focusEditor()
-}
+  mathNode.focusEditor();
+};
 
 const handleMathNodeBlur = (mathNode: MathNode) => {
   // Render back to visual mode
-  mathNode.setEditable(false)
+  mathNode.setEditable(false);
   // Convert LaTeX to rendered math
-  renderMathFormula(mathNode)
-}
+  renderMathFormula(mathNode);
+};
 ```
 
 ### 3. **Typst Compilation Pipeline**
@@ -173,6 +178,7 @@ pub fn compile(timer: &mut Timer, args: &CompileArgs) -> StrResult<()> {
 ```
 
 **Compilation Flow:**
+
 1. Create `SystemWorld` with file system access
 2. Parse and compile Typst source
 3. Export to various formats (PDF, PNG, SVG)
@@ -193,6 +199,7 @@ pub enum ConfigSource {
 ```
 
 **Configuration Hierarchy:**
+
 1. **Global Config**: System-wide settings, fonts, paths
 2. **Project Config**: Per-project overrides
 3. **Runtime Config**: Merged and resolved configuration
@@ -204,17 +211,17 @@ Centralized state management:
 ```typescript
 // src/store/store.ts
 const useSystemStoreHook = defineStore("system", () => {
-  const editingFilePath = ref("")
-  const projects = reactive<IProject[]>([])
-  const editingProject = ref<IProject | null>(null)
-  const mode = ref<IMode>("all")
+  const editingFilePath = ref("");
+  const projects = reactive<IProject[]>([]);
+  const editingProject = ref<IProject | null>(null);
+  const mode = ref<IMode>("all");
 
   // Persistence via localStorage
   const setEditingFilePath = (val: string) => {
-    editingFilePath.value = val
-    window.localStorage.setItem(EDITING_FILE, val)
-  }
-})
+    editingFilePath.value = val;
+    window.localStorage.setItem(EDITING_FILE, val);
+  };
+});
 ```
 
 ## File Structure Highlights
@@ -282,18 +289,18 @@ src-tauri/src/
 ```typescript
 // Frontend type definitions
 export interface TypstCompileResult {
-  pages: TypstPage[]
-  diagnostics: TypstSourceDiagnostic[]
+  pages: TypstPage[];
+  diagnostics: TypstSourceDiagnostic[];
 }
 
 export interface TypstPage {
-  hash: string
-  width: number
-  height: number
-  num: number
+  hash: string;
+  width: number;
+  height: number;
+  num: number;
 }
 
-export type IMode = "all" | "edit" | "preview"
+export type IMode = "all" | "edit" | "preview";
 ```
 
 ## Advanced Features
@@ -367,37 +374,37 @@ export type IMode = "all" | "edit" | "preview"
 // Click-to-edit, blur-to-render implementation
 class MathNodeView {
   constructor(node, view, getPos) {
-    this.node = node
-    this.view = view
-    this.getPos = getPos
-    this.isEditing = false
+    this.node = node;
+    this.view = view;
+    this.getPos = getPos;
+    this.isEditing = false;
 
-    this.dom = this.createDOM()
-    this.contentDOM = null // Math nodes don't have editable content by default
+    this.dom = this.createDOM();
+    this.contentDOM = null; // Math nodes don't have editable content by default
   }
 
   selectNode() {
-    this.dom.classList.add('ProseMirror-selectednode')
+    this.dom.classList.add("ProseMirror-selectednode");
     if (!this.isEditing) {
-      this.enterEditMode()
+      this.enterEditMode();
     }
   }
 
   deselectNode() {
-    this.dom.classList.remove('ProseMirror-selectednode')
+    this.dom.classList.remove("ProseMirror-selectednode");
     if (this.isEditing) {
-      this.exitEditMode()
+      this.exitEditMode();
     }
   }
 
   enterEditMode() {
-    this.isEditing = true
-    this.showLatexEditor()
+    this.isEditing = true;
+    this.showLatexEditor();
   }
 
   exitEditMode() {
-    this.isEditing = false
-    this.renderMathFormula()
+    this.isEditing = false;
+    this.renderMathFormula();
   }
 }
 ```
@@ -410,26 +417,20 @@ The system uses ProseMirror plugins to handle Typst-specific markup:
 // Typst markup input rules
 const typstInputRules = [
   // Heading shortcuts
-  textInputRule({ regex: /^(#{1,6})\s$/, getMatch },
-    (state, match, start, end) => {
-      const level = match[1].length
-      return state.tr.replaceWith(
-        start,
-        end,
-        state.schema.nodes.heading.create({ level })
-      )
-    }),
+  textInputRule({ regex: /^(#{1,6})\s$/, getMatch }, (state, match, start, end) => {
+    const level = match[1].length;
+    return state.tr.replaceWith(start, end, state.schema.nodes.heading.create({ level }));
+  }),
 
   // Math inline shortcuts
-  textInputRule({ regex: /\$([^$\n]+)\$/, getMatch },
-    (state, match, start, end) => {
-      return state.tr.replaceWith(
-        start,
-        end,
-        state.schema.nodes.math_inline.create({ latex: match[1] })
-      )
-    })
-]
+  textInputRule({ regex: /\$([^$\n]+)\$/, getMatch }, (state, match, start, end) => {
+    return state.tr.replaceWith(
+      start,
+      end,
+      state.schema.nodes.math_inline.create({ latex: match[1] }),
+    );
+  }),
+];
 ```
 
 This architecture provides a seamless, Typst-like WYSIWYG editing experience with real-time math rendering, eliminating the need for mode switching while maintaining the power of Typst's compilation system for perfect output generation.
